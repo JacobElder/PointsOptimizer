@@ -127,16 +127,16 @@ removed Oct 12), deleting SERPAPI_KEY from the Streamlit Cloud secrets.
   stepping in, every emailed deal verified and still above its bar at live fares, no repeat
   emails (outside the labeled "Still available" section), no code fixes needed — then switch to a
   weekly `make audit-live`.
-- **Clean days so far: 0 of 5.** The Nov 22 KEF round-trip fix restarts it (held-miles selection
-  hit 12 rounds Nov 19–22; earlier resets are in docs/run-log.md). American cards are back since Nov 17.
-- **Watch next run:**
-  - Held miles: Nov 23 settled in 1 round but published 0 (also 0 Nov 21–22). Read the
-    `[held miles] Held back N award(s)` line: if it names JFK–GCM/STT American or JFK–SJU JetBlue
-    (routes that published Nov 17–20), the Nov 22 route round-trip rule is too strict.
-  - Round-trip checks fell 644 → 323 on Nov 23 (89% priced); keep an eye that it holds.
-  - `make audit` `fares:` (2–4 a day Nov 17–22) toward 0.
-  - The 16:00 Claude routine produced every digest Nov 17–22; GitHub's cron now fires only after it
-    (16:16–20:56 UTC). A routine failure (as on Nov 16, usage limit) leaves only the late cron.
+- **Goal met Nov 28 2026** (5 clean days Nov 24–28; 12 by Dec 5, see docs/run-log.md). From here a weekly
+  audit of the past week's batches is enough (`make audit`, `--repeats`, `--live` on emailed days) unless
+  the user asks for more. Code changes still restart the count.
+- **Watch (weekly):**
+  - Google throttling: 7 of 12 days Nov 26–Dec 4 (round trips 18–51% priced), recovered Dec 5 (92%).
+    Not time of day. If it stays above ~half of days, revisit the parked options (Mac self-hosted runner,
+    residential proxy) with the user.
+  - Transfer-bonus PRs from the Monday routine pile up unmerged (#6, #7 as of Dec 5) — the run warns
+    "checked N days ago" until one merges.
+  - Held miles publishes 1–3 a day; KEF JetBlue economy stays held back by the route round-trip rule (correct).
 - **cron-job.org layer has never fired** on schedule (since Oct 6) — treat it as missing; the
   GitHub schedule and the Claude routine produce the digest.
 - **One-off local searches** (e.g. the Oct 7 SE Asia search via `award_scanner.scan` +

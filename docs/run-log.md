@@ -246,6 +246,23 @@ rationale and tallies live in `docs/decisions.md`; what to watch next is in `CLA
   Alaska J 5.19 → 3.64¢, fare $2,620 → $1,845; JFK–PTY Aeroplan Y 4.60 → 3.72¢; JFK–AKL 4.65¢ flat; JFK–MAD Iberia
   PE $964 confirmed on a retry). **Watch Nov 24:** the `[held miles] Held back` line — if it names a route that
   used to publish (JFK–GCM/STT American, JFK–SJU JetBlue), the rule is too strict. Clean-day count: 0 of 5.
+- **Nov 24–Dec 5: audited together (Dec 5); no code changes. 12 clean days — goal of 5 met (Nov 28).**
+  Every day produced a digest with no one stepping in: the 16:00 Claude routine 8 days; late GitHub cron
+  Nov 25 (18:38 UTC; that day's routine run couldn't reach GitHub, credential service 503) and Dec 1–3
+  (02:07, 05:46, 10:14 UTC, before the routine, which then skipped). Email sent every day (`email_failed`
+  none). Selection settled in 5–7 rounds (main) and 1–3 (held miles) every day; flight lookups 45–59.
+  Held miles publishes again: 1–3 deals most days (JFK–SJU JetBlue among them), 0 only Nov 30. The
+  `Held back` line names KEF JetBlue economy (100–180 a day) and 1–6 JFK–SJU/GCM dates. Emailed new: EWR–ICN
+  Emirates J 94k (Nov 24), JFK–AKL Alaska J 85k (Nov 26), JFK–EDI Flying Blue J 64k (Dec 2), EWR–SDQ JetBlue Y
+  4.4k (Dec 5), plus "Still available" cards. `--repeats`: 0. **Live Dec 5: every emailed card still above
+  its bar** (JFK–AKL 5.71 → 4.70¢, EWR–TLV Aeroplan 3.99 → 2.85¢ vs 2.62, JFK–EDI J 3.12 → 2.78¢ vs 2.27,
+  EWR–DXB 3.54 → 3.13¢). The audit's "problems" are all site-only RT ESTIMATED cards; none emailed.
+  **Google throttled 7 of 12 days**: round trips priced 99% Nov 24 → 63% Nov 26 → 34/36/18% Nov 28–30 →
+  51/38/42% Dec 2–4 → 92% Dec 5; one-way `no_fare` 78–180 on those days (14–38 otherwise). Not tied to time
+  of day (the 02:10 UTC Dec 1 run priced 75%, the 10:18 Dec 3 run 38%). `fares:` tracked it (0 on unthrottled
+  days, up to 11 of 27 on Dec 4: saved fares kept when the fresh lookup is empty, as designed); the emails said
+  THROTTLED. Iberia fell 454 → 10 awards on Nov 26 only. Transfer bonuses: the Monday routine opened PRs #6
+  (Nov 23) and #7 (Nov 30); both unmerged, hence the run's "checked 26 days ago" warning.
 - **Google empties on the runner (investigated Oct 15–16).** Every daily run since Oct 10 lost 17–55% of
   round trips (Sep 28–Oct 9: 98–100%, except Oct 4). Not our code (the drop predates the Oct 11 changes) and
   not a block page: the empties are Google's ordinary "no flights" answer, sometimes false (CPT priced from the
