@@ -129,13 +129,15 @@ removed Oct 12), deleting SERPAPI_KEY from the Streamlit Cloud secrets.
   weekly `make audit-live`.
 - **Goal met Nov 28 2026** (5 clean days Nov 24–28; 12 by Dec 5, see docs/run-log.md). From here a weekly
   audit of the past week's batches is enough (`make audit`, `--repeats`, `--live` on emailed days) unless
-  the user asks for more. Code changes still restart the count.
+  the user asks for more. Code changes still restart the count. Claude routine `trig_013bccTE2nRv6sWPNpvNnmwS`
+  (Mondays 18:00 UTC, no connectors, created Dec 5) does it and opens a GitHub issue "Weekly audit …: OK | N
+  problem(s)"; it changes no files. Debug with RemoteTrigger `list_runs` / `get_run_log`.
 - **Watch (weekly):**
   - Google throttling: 7 of 12 days Nov 26–Dec 4 (round trips 18–51% priced), recovered Dec 5 (92%).
     Not time of day. If it stays above ~half of days, revisit the parked options (Mac self-hosted runner,
     residential proxy) with the user.
-  - Transfer-bonus PRs from the Monday routine pile up unmerged (#6, #7 as of Dec 5) — the run warns
-    "checked N days ago" until one merges.
+  - Transfer-bonus PRs from the Monday routine need the user (or Claude, when asked) to merge them; until one
+    merges the run warns "checked N days ago". #7 merged and #6 closed Dec 5 (Chase → Virgin Atlantic 40% to Dec 30).
   - Held miles publishes 1–3 a day; KEF JetBlue economy stays held back by the route round-trip rule (correct).
 - **cron-job.org layer has never fired** on schedule (since Oct 6) — treat it as missing; the
   GitHub schedule and the Claude routine produce the digest.
