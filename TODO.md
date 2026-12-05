@@ -6,15 +6,16 @@ history before 2026-09-16.
 
 ## Needs you
 
-- [ ] **Delete the paused "seats.aero Deal Radar" routine** at claude.ai/code/routines
-      (the tool here can pause but not delete). Its pipeline was removed 2026-09-16.
-- [ ] SerpApi was removed 2026-10-12 (code, GitHub repo secret and local secrets.toml line).
-      Left: delete `SERPAPI_KEY` from the Streamlit Cloud app's secrets; optionally close
-      the serpapi.com account.
+To do (user said Dec 5 they'll do these later; the Monday weekly-audit issue lists them until ticked):
 
-- [ ] **cron-job.org backup layer has never fired on schedule** (set up 2026-10-06; only the
-      hand-clicked test ran). Fix it on cron-job.org (activation / enabled / schedule / token) or
-      delete the job; the GitHub schedule and the Claude routine cover the run meanwhile.
+- [ ] **cron-job.org:** delete the Deal Finder job, or fix it (activation / enabled / schedule / token).
+      It has never fired on schedule since it was set up 2026-10-06; the GitHub schedule and the
+      Claude routine already cover the run.
+- [ ] **claude.ai/code/routines:** delete the old paused "seats.aero Deal Radar" routine (the
+      routine tool can pause but not delete). Its pipeline was removed 2026-09-16.
+- [ ] **Streamlit Cloud:** in the app's settings, under Secrets, remove `SERPAPI_KEY`. Nothing uses
+      it since SerpApi was removed 2026-10-12. Optionally close the serpapi.com account.
+
 - [ ] Minor, your call: the public digest's held-miles section reveals a lower bound on the miles
       held in each airline program (it says a deal is payable from miles already held). Keep, or
       drop that detail from the committed digest.
@@ -30,7 +31,7 @@ history before 2026-09-16.
 - [ ] **Re-check `program_values.json`** a few times a year (what each program's
       points are worth). Last verified 2026-09-23 from upgradedpoints.com.
 
-- [ ] **Keep `transfer_bonuses.json` current.** Last checked 2026-11-09 (PR #5, merged Nov 15). Update its `checked` date whenever you look, even if
+- [ ] **Keep `transfer_bonuses.json` current.** Last checked 2026-11-30 (PR #7, merged Dec 5). Update its `checked` date whenever you look, even if
       nothing changed; the email nags once it's 21 days old. Now automated: a weekly Claude routine (Mondays) opens a
       pull request with the update — merge it to keep the list current.
 - [ ] Later: move the watchlist (`scan_config.json`) into the private balances Gist so
