@@ -59,134 +59,134 @@
  },
  "learned": {
   "aeroplan|BUSINESS": {
-   "n": 5627,
-   "updated": "2026-12-10",
-   "usd": 75.57
+   "n": 5629,
+   "updated": "2026-12-11",
+   "usd": 74.37
   },
   "aeroplan|ECONOMY": {
-   "n": 20420,
-   "updated": "2026-12-10",
-   "usd": 64.4
+   "n": 20494,
+   "updated": "2026-12-11",
+   "usd": 64.1
   },
   "aeroplan|PREMIUM_ECONOMY": {
-   "n": 572,
-   "updated": "2026-12-10",
-   "usd": 29.01
+   "n": 578,
+   "updated": "2026-12-11",
+   "usd": 28.94
   },
   "alaska|BUSINESS": {
-   "n": 3844,
-   "updated": "2026-12-10",
+   "n": 3882,
+   "updated": "2026-12-11",
    "usd": 86.87
   },
   "alaska|ECONOMY": {
-   "n": 10913,
-   "updated": "2026-12-10",
-   "usd": 32.7
+   "n": 11072,
+   "updated": "2026-12-11",
+   "usd": 31.2
   },
   "alaska|FIRST": {
    "n": 5,
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "usd": 1025.3
   },
   "alaska|PREMIUM_ECONOMY": {
-   "n": 1318,
-   "updated": "2026-12-10",
+   "n": 1326,
+   "updated": "2026-12-11",
    "usd": 65.3
   },
   "american|BUSINESS": {
-   "n": 5663,
-   "updated": "2026-12-10",
+   "n": 5656,
+   "updated": "2026-12-11",
    "usd": 49.6
   },
   "american|ECONOMY": {
-   "n": 11232,
-   "updated": "2026-12-10",
-   "usd": 7.1
+   "n": 11291,
+   "updated": "2026-12-11",
+   "usd": 5.6
   },
   "american|FIRST": {
-   "n": 30,
-   "updated": "2026-12-10",
+   "n": 32,
+   "updated": "2026-12-11",
    "usd": 24.36
   },
   "american|PREMIUM_ECONOMY": {
-   "n": 1639,
-   "updated": "2026-12-10",
+   "n": 1656,
+   "updated": "2026-12-11",
    "usd": 5.6
   },
   "british|BUSINESS": {
-   "n": 741,
-   "updated": "2026-12-10",
+   "n": 715,
+   "updated": "2026-12-11",
    "usd": 497.5
   },
   "british|ECONOMY": {
-   "n": 1017,
-   "updated": "2026-12-10",
+   "n": 990,
+   "updated": "2026-12-11",
    "usd": 135.55
   },
   "british|PREMIUM_ECONOMY": {
-   "n": 843,
-   "updated": "2026-12-10",
+   "n": 816,
+   "updated": "2026-12-11",
    "usd": 268.5
   },
   "delta|BUSINESS": {
-   "n": 1823,
-   "updated": "2026-12-10",
-   "usd": 17.1
+   "n": 1839,
+   "updated": "2026-12-11",
+   "usd": 15.6
   },
   "delta|ECONOMY": {
-   "n": 12619,
-   "updated": "2026-12-10",
+   "n": 12673,
+   "updated": "2026-12-11",
    "usd": 5.6
   },
   "delta|PREMIUM_ECONOMY": {
-   "n": 1985,
-   "updated": "2026-12-10",
+   "n": 1966,
+   "updated": "2026-12-11",
    "usd": 5.6
   },
   "emirates|BUSINESS": {
-   "n": 740,
-   "updated": "2026-12-10",
+   "n": 747,
+   "updated": "2026-12-11",
    "usd": 835.4
   },
   "emirates|ECONOMY": {
    "n": 1193,
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "usd": 123.0
   },
   "emirates|PREMIUM_ECONOMY": {
    "n": 340,
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "usd": 203.4
   },
   "etihad|BUSINESS": {
-   "n": 1314,
-   "updated": "2026-12-10",
+   "n": 1305,
+   "updated": "2026-12-11",
    "usd": 334.4
   },
   "etihad|ECONOMY": {
-   "n": 3741,
-   "updated": "2026-12-10",
+   "n": 3723,
+   "updated": "2026-12-11",
    "usd": 194.4
   },
   "etihad|FIRST": {
-   "n": 95,
-   "updated": "2026-12-10",
+   "n": 93,
+   "updated": "2026-12-11",
    "usd": 772.9
   },
   "flyingblue|BUSINESS": {
-   "n": 3582,
-   "updated": "2026-12-10",
-   "usd": 354.5
+   "n": 3608,
+   "updated": "2026-12-11",
+   "usd": 345.5
   },
   "flyingblue|ECONOMY": {
-   "n": 13369,
-   "updated": "2026-12-10",
-   "usd": 149.1
+   "n": 13296,
+   "updated": "2026-12-11",
+   "usd": 149.19
   },
   "flyingblue|PREMIUM_ECONOMY": {
-   "n": 2371,
-   "updated": "2026-12-10",
-   "usd": 452.4
+   "n": 2369,
+   "updated": "2026-12-11",
+   "usd": 452.7
   },
   "iberia|BUSINESS": {
    "n": 26,
@@ -194,9 +194,9 @@
    "usd": 1578.04
   },
   "iberia|ECONOMY": {
-   "n": 29,
-   "updated": "2026-12-10",
-   "usd": 87.65
+   "n": 7,
+   "updated": "2026-12-11",
+   "usd": 87.6
   },
   "iberia|PREMIUM_ECONOMY": {
    "n": 7,
@@ -204,13 +204,13 @@
    "usd": 98.53
   },
   "jetblue|BUSINESS": {
-   "n": 2146,
-   "updated": "2026-12-10",
+   "n": 2189,
+   "updated": "2026-12-11",
    "usd": 66.87
   },
   "jetblue|ECONOMY": {
-   "n": 11498,
-   "updated": "2026-12-10",
+   "n": 11508,
+   "updated": "2026-12-11",
    "usd": 15.6
   },
   "jetblue|FIRST": {
@@ -219,54 +219,54 @@
    "usd": 15.6
   },
   "jetblue|PREMIUM_ECONOMY": {
-   "n": 241,
-   "updated": "2026-12-10",
+   "n": 242,
+   "updated": "2026-12-11",
    "usd": 21.9
   },
   "lifemiles|BUSINESS": {
-   "n": 1156,
-   "updated": "2026-12-10",
+   "n": 1173,
+   "updated": "2026-12-11",
    "usd": 40.3
   },
   "lifemiles|ECONOMY": {
-   "n": 10417,
-   "updated": "2026-12-10",
+   "n": 10373,
+   "updated": "2026-12-11",
    "usd": 37.4
   },
   "united|BUSINESS": {
-   "n": 5805,
-   "updated": "2026-12-10",
+   "n": 5798,
+   "updated": "2026-12-11",
    "usd": 24.68
   },
   "united|ECONOMY": {
-   "n": 21532,
-   "updated": "2026-12-10",
+   "n": 21633,
+   "updated": "2026-12-11",
    "usd": 11.2
   },
   "united|FIRST": {
-   "n": 177,
-   "updated": "2026-12-10",
+   "n": 184,
+   "updated": "2026-12-11",
    "usd": 10.0
   },
   "united|PREMIUM_ECONOMY": {
-   "n": 457,
-   "updated": "2026-12-10",
+   "n": 464,
+   "updated": "2026-12-11",
    "usd": 5.6
   },
   "virginatlantic|BUSINESS": {
-   "n": 1204,
-   "updated": "2026-12-10",
+   "n": 1194,
+   "updated": "2026-12-11",
    "usd": 66.87
   },
   "virginatlantic|ECONOMY": {
-   "n": 5970,
-   "updated": "2026-12-10",
+   "n": 6055,
+   "updated": "2026-12-11",
    "usd": 55.52
   },
   "virginatlantic|PREMIUM_ECONOMY": {
-   "n": 926,
-   "updated": "2026-12-10",
-   "usd": 288.89
+   "n": 929,
+   "updated": "2026-12-11",
+   "usd": 289.0
   }
  }
 }
