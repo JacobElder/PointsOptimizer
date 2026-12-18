@@ -1534,7 +1534,12 @@ REPEAT_FEWER_POINTS = 0.9  # ...or cost this share of the points or less
 # Oct 6-13: the 3 emailed cards that fell below their bar at the next day's fares had
 # all cleared it by under 10%; none of the cards with 10%+ fell. A thinner card is
 # still listed, but only emailed once it clears its bar by this much.
-EMAIL_MARGIN = 1.10
+# Dec 18 (user's call): 1.10 -> 1.20, and USUAL_FARE_MARGIN added. Live re-price of the 19
+# new emailed cards Nov 16-Dec 16: 3 of the 5 under 1.20x fell below the bar within 6-11
+# days; 1 of the 14 at 1.20x+ did (JFK-BCN, 1.006x at the usual fare). Replay: withholds
+# all 4 that fell and 2 that held (19 -> 13 emails).
+EMAIL_MARGIN = 1.20
+USUAL_FARE_MARGIN = 1.10  # the margin at the route's usual fare (`cpp_at_typical`)
 
 
 def worth_emailing(d: dict) -> bool:
@@ -1547,8 +1552,9 @@ def worth_emailing(d: dict) -> bool:
 
     The usual-fare check (Oct 19): of 67 cards emailed Oct 6-19, 11 were under the bar
     at the usual fare, including 3 of the 5 that later fell below it (the other 2 can't
-    be caught this way). Margin applies to today's fare only; the usual fare just has to
-    clear the bar. No usual fare known (fewer than 3 real fares): today's fare decides.
+    be caught this way). No usual fare known (fewer than 3 real fares): today's fare decides.
+    Dec 18: the usual fare must clear the bar by USUAL_FARE_MARGIN (was 1.00), today's by
+    EMAIL_MARGIN 1.20 (was 1.10); see the constants.
 
     Nov 15 (user's call): a card valued on an estimated round trip (`rt_unavailable`,
     81% of the one-way fare) or with no tax figure at all (`taxes_unknown`) isn't
@@ -1559,7 +1565,7 @@ def worth_emailing(d: dict) -> bool:
         return False
     bar = d.get("watch_bar", d["great_floor"])
     at_typical = d.get("cpp_at_typical")
-    if at_typical is not None and at_typical < bar:
+    if at_typical is not None and at_typical < bar * USUAL_FARE_MARGIN:
         return False
     return d["cpp"] >= bar * EMAIL_MARGIN
 

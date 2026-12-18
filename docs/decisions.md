@@ -6,6 +6,31 @@ revisit it. Code comments point here; change the entry when you change the decis
 
 ---
 
+## 2026-12-18 — Email margin 1.20× the bar, and 1.10× at the usual fare
+
+**Decision (user's call).** `worth_emailing` now needs `cpp` ≥ 1.20× the bar (`EMAIL_MARGIN`,
+was 1.10) and, when the route's usual fare is known, `cpp_at_typical` ≥ 1.10× the bar
+(`USUAL_FARE_MARGIN`, was 1.00). Cards that miss stay on the site. `make audit` applies the old
+margins to digests before Dec 19 (`WIDER_MARGINS_FROM`).
+
+**Why.** On Dec 18, all 19 new emailed cards from Nov 16 to Dec 16 were re-priced live from the
+Mac. Four had fallen under their bar 6–11 days after the email, every one a fare move (each was
+priced on a fresh same-day fare with a real round trip). By margin when emailed: under 1.20×, 3 of
+5 fell (EWR–KEF and EWR–PUJ JetBlue Y, JFK–AKL Flying Blue PE, all ~1.15×); at 1.20× or more, 1 of
+14 fell (JFK–BCN Alaska J, 1.31× today but 1.006× at the usual fare). Replaying the new rule over
+those digests withholds all 4 that fell, plus 2 that held (EWR–SDQ JetBlue 1.175×, EWR–IST
+Aeroplan 1.127×): 19 → 13 emails.
+
+**Rejected.** *1.20× alone*: misses JFK–BCN. *Usual-fare margin alone*: misses the three ~1.15×
+cards, which were at or below their usual fare. *A higher margin only for economy*: catches 2 of 4
+(KEF, PUJ), not the Flying Blue PE or BCN. The Oct 19 entry rejected a usual-fare margin because
+no fallen card would have been caught by it; JFK–BCN is the first.
+
+**Revisit.** The sample is small (19 cards, 4 fell). Re-price emailed cards live in the weekly audit;
+if cards at 1.20–1.30× start falling, or the email goes quiet for weeks, look again.
+
+---
+
 ## 2026-11-22 — An award with no round trip yet is judged by its route's other dates
 
 **Decision.** During selection, an award whose own round trip hasn't been looked at must

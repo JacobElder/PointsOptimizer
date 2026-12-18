@@ -491,6 +491,20 @@ def test_emailed_card_under_the_10_percent_margin_is_a_problem(capsys):
     assert audit.offline(digest([x])) == 1 and audit.offline(digest([dict(x, new=False)])) == 0
 
 
+def test_wider_margins_apply_from_dec_19(capsys):
+    """Dec 18 (user's call): 1.20x the bar on today's fare, 1.10x at the usual fare."""
+    dec19 = "2026-12-19T14:00:00Z"
+    # bar 2.625: 1.20x is 3.15; 1.10x is 2.8875
+    x = base_card(new=True, cpp=3.0, cash_price=1948.0, surplus_usd=556.8, cpp_at_typical=3.0)
+    assert audit.offline(digest([x])) == 0  # fine under the old 1.10x rule
+    capsys.readouterr()
+    assert audit.offline(digest([x], generated_at=dec19)) == 1
+    assert card_lines(capsys.readouterr().out)[0].endswith("EMAILED UNDER 1.20x BAR")
+    y = base_card(new=True, cpp=3.2, cash_price=2078.0, surplus_usd=687.0, cpp_at_typical=2.8)
+    assert audit.offline(digest([y], generated_at=dec19)) == 1
+    assert card_lines(capsys.readouterr().out)[0].endswith("EMAILED UNDER 1.10x BAR AT USUAL FARE")
+
+
 def test_still_available_card_under_1_5x_its_bar_is_a_problem(capsys):
     # bar 2.625: 1.5x is 3.9375
     x = base_card(reminded=True)  # 3.86c

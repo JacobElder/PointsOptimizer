@@ -1602,3 +1602,18 @@ def test_a_round_note_says_what_a_check_changed_on_a_deal_that_fell_below_bar():
     deal_finder._set_cash(s, 300.0)  # (300 - 50 taxes) / 12,700 = 1.97c
     note = deal_finder._round_note(3, [s], [], {id(s)}, lambda _s: 2.08, valued)
     assert "below bar (2.15→1.97¢ vs 2.08, $380→$300, 1 stop(s))" in note
+
+
+def test_thin_margins_are_not_emailed():
+    """Dec 18 live re-price of the 19 new emailed cards Nov 16-Dec 16: of the 5 emailed
+    under 1.20x their bar, 3 fell below it within 6-11 days (EWR-KEF, EWR-PUJ, JFK-AKL
+    Flying Blue PE); of the 14 at 1.20x+, only JFK-BCN, which cleared the bar at the
+    route's usual fare by 0.6%. User's call: 1.20x today and 1.10x at the usual fare."""
+    kef = {"cpp": 2.40, "great_floor": 2.08, "cpp_at_typical": 2.383}  # 1.154x: fell to 1.73c
+    assert not deal_finder.worth_emailing(kef)
+    bcn = {"cpp": 3.564, "great_floor": 2.7125, "cpp_at_typical": 2.73}  # 1.31x, 1.006x usual
+    assert not deal_finder.worth_emailing(bcn)
+    # Held up: EWR-DEL PE Dec 13 (1.264x, no usual fare), JFK-CMN Flying Blue J Dec 16
+    # (2.03x, 1.196x at the usual fare).
+    assert deal_finder.worth_emailing({"cpp": 2.275, "great_floor": 1.80, "cpp_at_typical": None})
+    assert deal_finder.worth_emailing({"cpp": 4.62, "great_floor": 2.27, "cpp_at_typical": 2.715})

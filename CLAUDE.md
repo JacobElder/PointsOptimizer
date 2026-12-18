@@ -97,7 +97,7 @@ layer produced that day's digest. Workflows are pinned to `ubuntu-24.04` (see TO
 - Ranking uses `rank_cash` (today's fare capped at 1.25× the route's typical fare); the card's
   CPP and the bar use the real fare. Don't "fix" the mismatch — it's deliberate.
 - Email repeats are suppressed per route/program/cabin (`reported_routes`, remembered 60 days, `ROUTE_MEMORY_DAYS`,
-  Nov 7; was 14) unless ≥15% more CPP or ≤90% of the points. A card is emailed only at ≥1.10× its bar (`EMAIL_MARGIN`), at ≥1.00× its bar at the route's usual
+  Nov 7; was 14) unless ≥15% more CPP or ≤90% of the points. A card is emailed only at ≥1.20× its bar (`EMAIL_MARGIN`; 1.10 until Dec 18), at ≥1.10× its bar at the route's usual
   fare (`cpp_at_typical`, user's call Oct 19), and if not `slow` (long itinerary; user's call Oct 18) —
   see `worth_emailing`. Cards held back stay on the site. Up to 3 earlier deals at ≥1.5× their bar, emailed 7+ days ago, come back in a
   last "🔁 Still available" section (`pick_still_available`, Oct 23); `make audit` marks them `AGAIN`. They aren't repeats.

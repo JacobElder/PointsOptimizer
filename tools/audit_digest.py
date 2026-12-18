@@ -132,12 +132,22 @@ def emailed(x: dict, d: dict | None = None) -> bool:
 MARGIN_FROM = "2026-10-14"           # EMAIL_MARGIN, Oct 13 evening
 STILL_AVAILABLE_FROM = "2026-10-24"  # "Still available" section, Oct 23 evening
 TAXES_UNKNOWN_FROM = "2026-11-15"    # cards without reported taxes stay off the email
+WIDER_MARGINS_FROM = "2026-12-19"    # EMAIL_MARGIN 1.10 -> 1.20, USUAL_FARE_MARGIN 1.00 -> 1.10
+
+
+def email_margins(run_day: str) -> tuple[float, float]:
+    """(margin on today's fare, margin at the usual fare) the run on run_day applied."""
+    import deal_finder as df
+    if run_day >= WIDER_MARGINS_FROM:
+        return df.EMAIL_MARGIN, df.USUAL_FARE_MARGIN
+    return 1.10, 1.0
 
 
 def offline(d: dict, quotes: list[dict] | None = None) -> int:
     import deal_finder as df
     problems = 0
     run_day = d.get("generated_at") or ""
+    margin, usual_margin = email_margins(run_day)
     old = 0
     under_typ: list[str] = []
     v, scan = d.get("verification", {}), d.get("scan", {})
@@ -168,19 +178,20 @@ def offline(d: dict, quotes: list[dict] | None = None) -> int:
         if sent and x.get("taxes_unknown") and run_day >= TAXES_UNKNOWN_FROM:
             flags.append("TAXES UNKNOWN EMAILED")
         # cpp is stored rounded to 2 places; allow that much before calling it under
-        if sent and run_day >= MARGIN_FROM and x["cpp"] + 0.005 < bar_of(x) * df.EMAIL_MARGIN:
-            flags.append(f"EMAILED UNDER {df.EMAIL_MARGIN:.2f}x BAR")
+        if sent and run_day >= MARGIN_FROM and x["cpp"] + 0.005 < bar_of(x) * margin:
+            flags.append(f"EMAILED UNDER {margin:.2f}x BAR")
         if (x.get("reminded") and sent and run_day >= STILL_AVAILABLE_FROM
                 and x["cpp"] + 0.005 < bar_of(x) * df.STILL_AVAILABLE_MULTIPLE):
             flags.append(f"AGAIN UNDER {df.STILL_AVAILABLE_MULTIPLE:g}x BAR")
         if sent and x.get("slow") and run_day >= "2026-10-19":
             flags.append("SLOW EMAILED")  # long trips aren't emailed from Oct 19 (worth_emailing)
         at_typ = x.get("cpp_at_typical")
-        if at_typ is not None and at_typ < bar_of(x):
-            if sent:  # broke the rule: a problem, not a card the rule held back
-                flags.append("EMAILED UNDER BAR AT USUAL FARE")  # worth_emailing, from Oct 20
-            else:
-                under_typ.append(f"{x['origin']}-{x['dest']} {at_typ:.2f}c")
+        if at_typ is not None and sent and at_typ + 0.005 < bar_of(x) * usual_margin:
+            # broke the rule: a problem, not a card the rule held back (worth_emailing, from Oct 20)
+            flags.append("EMAILED UNDER BAR AT USUAL FARE" if usual_margin == 1.0
+                         else f"EMAILED UNDER {usual_margin:.2f}x BAR AT USUAL FARE")
+        elif at_typ is not None and not sent and at_typ < bar_of(x):
+            under_typ.append(f"{x['origin']}-{x['dest']} {at_typ:.2f}c")
         fetched = old_fare(x, quotes or [], d["generated_at"]) if d.get("generated_at") else None
         if fetched:
             old += 1

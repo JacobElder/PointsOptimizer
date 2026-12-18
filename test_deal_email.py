@@ -587,4 +587,4 @@ def test_digest_links_to_the_site_when_its_address_is_set(monkeypatch):
 def test_footer_names_each_cabins_bar_and_the_email_margin():
     html, _ = deal_email.build_digest([("Top", "s", [_real_card()])], "intro")
     assert "60% in economy, 50% in premium economy, 25% in business and first" in html
-    assert "emailed only once it clears that bar by 10%" in html
+    assert "emailed only once it clears that bar by 20%" in html

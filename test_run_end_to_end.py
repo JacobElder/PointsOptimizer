@@ -36,6 +36,10 @@ def _fake_pipeline(tmp_path, monkeypatch, awards):
     monkeypatch.setattr(deal_finder.ledger, "load_program_balances", lambda: {})
     monkeypatch.setattr(deal_finder.ledger, "load_balances", lambda: {"chase_ur": 200000})
     monkeypatch.setattr(deal_finder, "load_watchlist", lambda config: [])
+    # The fake $1,800 fares sit just above the fare model's usual fare for these routes
+    # (FRA: $1,387 -> 1.02x the bar), so the Dec 18 USUAL_FARE_MARGIN would hold back the
+    # cards these tests email. The rule has its own test (test_thin_margins_are_not_emailed).
+    monkeypatch.setattr(deal_finder, "USUAL_FARE_MARGIN", 1.0)
 
     def _fetch_offers(origin, dest, day, cabin, max_results=100):
         seg = deal_finder.flight_search.FlightSegment(
@@ -60,7 +64,7 @@ def _fake_pipeline(tmp_path, monkeypatch, awards):
 def test_resend_reports_again_without_wiping_the_email_history(tmp_path, monkeypatch):
     """--resend must ignore the 14-day cooldown for THIS email without clearing the
     history: wiping it would re-email every deal again on the next normal run."""
-    award = _award("ZRH", "BUSINESS", "aeroplan", 60000, 60)
+    award = _award("ZRH", "BUSINESS", "aeroplan", 50000, 60)  # 1.33x the bar: clears the 1.20x email margin
     _fake_pipeline(tmp_path, monkeypatch, [award])
     monkeypatch.setattr(deal_finder, "_load_digest", lambda: {
         "reported": {"old|JFK|LIS|ECONOMY|20000|2027-02-02": "2099-01-01T00:00:00"}})
