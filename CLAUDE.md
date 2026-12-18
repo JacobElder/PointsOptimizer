@@ -133,7 +133,7 @@ removed Oct 12), deleting SERPAPI_KEY from the Streamlit Cloud secrets.
   (Mondays 18:00 UTC, no connectors, created Dec 5) does it and opens a GitHub issue "Weekly audit …: OK | N
   problem(s)"; it changes no files. Debug with RemoteTrigger `list_runs` / `get_run_log`.
 - **Watch (weekly):**
-  - Google throttling: 7 of 12 days Nov 26–Dec 4 (round trips 18–51% priced), recovered Dec 5 (92%).
+  - Google throttling: 7 of 12 days Nov 26–Dec 4, then 10 of 12 Dec 6–17 (Dec 17: 0% of round trips).
     Not time of day. If it stays above ~half of days, revisit the parked options (Mac self-hosted runner,
     residential proxy) with the user.
   - Transfer-bonus PRs from the Monday routine need the user (or Claude, when asked) to merge them; until one

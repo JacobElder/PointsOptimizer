@@ -263,6 +263,20 @@ rationale and tallies live in `docs/decisions.md`; what to watch next is in `CLA
   days, up to 11 of 27 on Dec 4: saved fares kept when the fresh lookup is empty, as designed); the emails said
   THROTTLED. Iberia fell 454 → 10 awards on Nov 26 only. Transfer bonuses: the Monday routine opened PRs #6
   (Nov 23) and #7 (Nov 30); both unmerged, hence the run's "checked 26 days ago" warning.
+- **Dec 6–17: audited together (Dec 18); no code changes.** Every day produced a digest with no one stepping
+  in (late GitHub cron most days, the 16:00 routine Dec 6 and 9); email sent every day it had something. Selection
+  settled in 5–7 rounds (main); held miles took 9 rounds Dec 16 (JFK–UVF American: 8 dates in a row "gone" on the
+  trip lookup, then published Dec 17). `--repeats`: 0. **Live Dec 18 (from the Mac; the weekly routine's sandbox
+  can't reach Google): 4 of 10 newly emailed cards now under their bar** — JFK–BCN Alaska J (Dec 7) $1,986 → $1,517,
+  2.71¢ vs 2.71 (it had cleared the usual-fare check by 1.007×); EWR–KEF and EWR–PUJ JetBlue Y (Dec 9) $407 → $322,
+  $158 → $115; JFK–AKL Flying Blue PE (Dec 15) half-RT $1,898 → $1,482. All four were priced on a fresh fare that
+  day with a real round trip, so the fares moved; the common thread is thin margins (1.15× the bar, or 1.007× at the
+  usual fare). Cards emailed at ≥1.27× all held (JFK–CMN Alaska J 4.08 → 4.44¢, JFK–AKL Alaska PE 3.66 → 4.39¢,
+  EWR–CDG/JFK–LHR Virgin PE ~4.1/4.8¢). Possible rule if it repeats: a higher margin for cheap economy fares, or
+  ≥1.10× at the usual fare — replay over past digests first. **Google throttled 10 of 12 days** (round trips
+  priced 73, 69, 79, 68, 2, 60, 16, 26, 54, 50, 30, 0%); Dec 17 was the worst yet (one-way 79/260, round trips
+  0/525, fresh re-pricing 0 of 25; every card on an old fare; nothing emailed, as designed).
+
 - **Google empties on the runner (investigated Oct 15–16).** Every daily run since Oct 10 lost 17–55% of
   round trips (Sep 28–Oct 9: 98–100%, except Oct 4). Not our code (the drop predates the Oct 11 changes) and
   not a block page: the empties are Google's ordinary "no flights" answer, sometimes false (CPT priced from the
