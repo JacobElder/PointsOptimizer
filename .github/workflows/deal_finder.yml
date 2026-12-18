@@ -107,10 +107,19 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v6
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && runner.environment != 'self-hosted'
         with:
           python-version: "3.12"
           cache: pip
+      # setup-python's macOS build installs into /Library/Frameworks (needs sudo), so the Mac
+      # uses a venv from its own Python 3.12, kept between runs, like the project's .venv
+      # (never the base Anaconda env: protobuf clash with fast-flights).
+      - name: Python on the Mac
+        if: steps.guard.outputs.skip != 'true' && runner.environment == 'self-hosted'
+        run: |
+          venv="$RUNNER_WORKSPACE/../venv312"
+          [ -x "$venv/bin/python" ] || /opt/anaconda3/bin/python3.12 -m venv "$venv"
+          echo "$(cd "$venv" && pwd)/bin" >> "$GITHUB_PATH"
       - name: Install dependencies
         if: steps.guard.outputs.skip != 'true'
         run: pip install -r requirements.txt
