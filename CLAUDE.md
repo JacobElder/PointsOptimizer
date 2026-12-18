@@ -57,7 +57,12 @@ say so, but look for a pattern (same route every day, borderline margins).
 ## How the run is started (GitHub's scheduler drops runs since late Aug 2026)
 
 1. Cron slots 08:17 and 12:17 UTC (`.github/workflows/deal_finder.yml`) — usually fire hours
-   late, sometimes not at all.
+   late, sometimes not at all. **Since Dec 18 they run on the user's MacBook** (self-hosted runner
+   `pointsoptimizer-mac`, `~/actions-runner`, launchd service; Google throttled the cloud runner 10 of
+   12 days). Asleep → the job waits queued until it wakes. Status: `gh api repos/JacobElder/PointsOptimizer/actions/runners`;
+   restart: `cd ~/actions-runner && ./svc.sh stop && ./svc.sh start`. Repo variable `MAC_RUNNER=off`
+   sends cron runs back to the cloud. Outside PRs need the user's approval to run any workflow
+   (`all_external_contributors`, set Dec 18) — keep it: the repo is public and the runner is the user's Mac.
 2. cron-job.org (user's account) → `workflow_dispatch` with `backup=true`, daily 10:00 America/New_York,
    fine-grained token. **Inactive: it has never fired on schedule** (only the hand-clicked Oct 6 test);
    treat this layer as missing until the user fixes or deletes it (TODO.md).
@@ -134,8 +139,10 @@ removed Oct 12), deleting SERPAPI_KEY from the Streamlit Cloud secrets.
   problem(s)"; it changes no files. Debug with RemoteTrigger `list_runs` / `get_run_log`.
 - **Watch (weekly):**
   - Google throttling: 7 of 12 days Nov 26–Dec 4, then 10 of 12 Dec 6–17 (Dec 17: 0% of round trips).
-    Not time of day. If it stays above ~half of days, revisit the parked options (Mac self-hosted runner,
-    residential proxy) with the user.
+    Not time of day. Cron runs moved to the Mac runner Dec 18 (user's call). Check which runner made each
+    day's digest (`gh run view ID --json jobs --jq '.jobs[].runnerName'`) and compare `google:` lines Mac vs
+    cloud. If the Mac is often asleep all day, the cloud backup still throttles; residential proxy is the
+    parked next option.
   - Transfer-bonus PRs from the Monday routine need the user (or Claude, when asked) to merge them; until one
     merges the run warns "checked N days ago". #7 merged and #6 closed Dec 5 (Chase → Virgin Atlantic 40% to Dec 30).
   - Held miles publishes 1–3 a day; KEF JetBlue economy stays held back by the route round-trip rule (correct).
