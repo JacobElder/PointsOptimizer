@@ -277,6 +277,20 @@ rationale and tallies live in `docs/decisions.md`; what to watch next is in `CLA
   priced 73, 69, 79, 68, 2, 60, 16, 26, 54, 50, 30, 0%); Dec 17 was the worst yet (one-way 79/260, round trips
   0/525, fresh re-pricing 0 of 25; every card on an old fare; nothing emailed, as designed).
 
+- **Dec 18: first run on the Mac runner (user's call).** Cron slots now go to the self-hosted runner
+  `pointsoptimizer-mac`; two setup failures first (Apple's Python failed TLS inside the service → the wait
+  script uses `gh`; setup-python's macOS build needs sudo → a venv from Anaconda's 3.12, kept in
+  `~/actions-runner/_work/venv312`). Run 50308763715: one-way 267/267 priced (Dec 17 cloud: 79/260), round
+  trips 266/356 (75%), `no_fare` 0, settled in 4 rounds, 45 flight lookups, 1 card on an old fare. Emailed:
+  JFK–MAD British Airways J 40,500 + $119, 4.07¢ vs 2.75. Watch the next week: which runner made each digest
+  (the Mac is a laptop, asleep overnight; queued cron jobs run when it wakes) and its `google:` line.
+  **Email-margin replay (Dec 18, not shipped; user to choose).** 19 new emailed cards Nov 16–Dec 16, re-priced
+  live Dec 18: 4 under the bar, all 6–11 days after the email. By margin over the bar on the email day: under
+  1.20× → 3 of 5 fell (EWR–KEF, EWR–PUJ, JFK–AKL Flying Blue PE; EWR–SDQ and EWR–IST Aeroplan held); 1.20× or
+  more → 1 of 14 fell (JFK–BCN, which was only 1.006× at the usual fare). "1.20× today and 1.10× at the usual
+  fare" would have withheld all 4 and 2 that held (19 → 13 emails). n is small; Oct 19 rejected the usual-fare
+  margin for lack of a fall it would catch — JFK–BCN is the first.
+
 - **Google empties on the runner (investigated Oct 15–16).** Every daily run since Oct 10 lost 17–55% of
   round trips (Sep 28–Oct 9: 98–100%, except Oct 4). Not our code (the drop predates the Oct 11 changes) and
   not a block page: the empties are Google's ordinary "no flights" answer, sometimes false (CPT priced from the
