@@ -85,7 +85,7 @@ jobs:
         run: nohup caffeinate -i -t 5400 >/dev/null 2>&1 &
       - name: Wait for a scan already running
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 tools/wait_for_scan.py
           # It may have published today's digest meanwhile.

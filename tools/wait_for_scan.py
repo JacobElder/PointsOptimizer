@@ -7,7 +7,7 @@ this before its "Already ran today?" check: if another Deal Finder job started e
 and is still running, wait for it (it will usually publish today's digest, and the check
 then skips). A job still queued (the Mac asleep) doesn't count.
 
-Needs GITHUB_TOKEN with actions: read, GITHUB_REPOSITORY, GITHUB_RUN_ID. Standard library
+Needs gh, GH_TOKEN with actions: read, GITHUB_REPOSITORY, GITHUB_RUN_ID. Standard library
 only: it runs before setup-python.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ import json
 import os
 import sys
 import time
-import urllib.request
+import subprocess
 
 WORKFLOW = "deal_finder.yml"
 MAX_WAIT_MIN = 35
@@ -24,12 +24,11 @@ POLL_S = 60
 
 
 def _get(path: str) -> dict:
-    req = urllib.request.Request(
-        f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}",
-        headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
-                 "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    # Through the gh CLI (on GitHub's runners and the Mac): Apple's system Python failed
+    # certificate checks inside the Mac runner's service (Dec 18).
+    out = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}"],
+                         capture_output=True, text=True, timeout=60, check=True)
+    return json.loads(out.stdout)
 
 
 def blocking_jobs(my_run_id: int, my_started: str, jobs_by_run: dict[int, list[dict]]) -> list[dict]:
