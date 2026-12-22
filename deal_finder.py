@@ -2470,6 +2470,9 @@ def run(max_lookups: int, top: int, send_email: bool, include_planned: bool = Fa
         "reuse_error": reuse,
         "round_trip_checks": len(rt_cache),
         "google_coverage": google_coverage(price_stats, rt_cache),
+        # Read by tools/already_ran.py: the Mac redoes a digest throttled in the cloud.
+        "throttled": throttle_note(google_coverage(price_stats, rt_cache)) is not None,
+        "runner": os.environ.get("RUNNER_ENVIRONMENT") or "local",
         # How much seats.aero re-verification actually cost, and what it caught.
         # Without this the digest can't answer "were the published deals checked,
         # and what did it take?" -- which is the whole point of the section.

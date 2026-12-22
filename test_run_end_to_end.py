@@ -204,6 +204,7 @@ def test_throttled_run_records_google_coverage_and_says_so_in_the_email(tmp_path
     """Oct 14: Google left 130 of 234 one-way lookups and 315 of 571 round trips empty.
     The only trace was a ::warning in the Actions log; the digest kept just "571 checks"
     and the email read like a normal day with fewer deals."""
+    monkeypatch.setenv("RUNNER_ENVIRONMENT", "github-hosted")
     # ZRH's round trips all come back empty; FRA's price, so FRA is emailed (a card on an
     # estimated round trip isn't, from Nov 15) and the email carries the warning.
     _fake_pipeline(tmp_path, monkeypatch, [_award("ZRH", "BUSINESS", "aeroplan", 40000, 60),
@@ -219,6 +220,7 @@ def test_throttled_run_records_google_coverage_and_says_so_in_the_email(tmp_path
 
     out = deal_finder.run(max_lookups=10, top=5, send_email=True, log=lambda m: None)
 
+    assert out["throttled"] is True and out["runner"] == "github-hosted"  # tools/already_ran.py reads both
     cov = out["google_coverage"]
     assert cov["round_trips"] >= 2 and cov["round_trips_priced"] / cov["round_trips"] < 0.7
     zrh = next(d for d in out["top"] if d["dest"] == "ZRH")

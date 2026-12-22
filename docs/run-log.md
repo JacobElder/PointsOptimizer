@@ -291,6 +291,14 @@ rationale and tallies live in `docs/decisions.md`; what to watch next is in `CLA
   fare" would have withheld all 4 and 2 that held (19 → 13 emails). n is small; Oct 19 rejected the usual-fare
   margin for lack of a fall it would catch — JFK–BCN is the first.
 
+- **Dec 18–21: audited Dec 21.** Dec 18–19 on the Mac: round trips 75% and 90% priced, 1 and 2 new emails.
+  Dec 20–21 in the cloud: 0 of 566 and 2 of 534; 24 of 24 cards on old fares, nothing emailed. The Dec 20 Mac run
+  (50637828603) died when the lid closed at 15:13 UTC; no stray email. Later Mac runs skipped because a digest
+  existed → the Mac now redoes throttled cloud digests (docs/decisions.md). The Dec 21 "Cash price source check"
+  failure is the same throttling (0/3 in the cloud, 3/3 from the Mac). `--repeats`: 0. **Live Dec 21: of the 10
+  cards emailed Dec 15–19, 8 re-priced and all above their bar** (largest fall JFK–CMN Flying Blue J 4.62 → 3.15¢ vs
+  2.27); JFK–AKL Flying Blue PE and EWR–CDG Virgin PE got no live fare.
+
 - **Google empties on the runner (investigated Oct 15–16).** Every daily run since Oct 10 lost 17–55% of
   round trips (Sep 28–Oct 9: 98–100%, except Oct 4). Not our code (the drop predates the Oct 11 changes) and
   not a block page: the empties are Google's ordinary "no flights" answer, sometimes false (CPT priced from the

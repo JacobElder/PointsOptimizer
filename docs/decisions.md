@@ -6,6 +6,24 @@ revisit it. Code comments point here; change the entry when you change the decis
 
 ---
 
+## 2026-12-22 — The Mac redoes a digest Google throttled in the cloud
+
+**Decision (user's call).** A cron run on the Mac no longer skips when today's digest is marked
+`throttled` and was made in the cloud: it scans again and replaces it, at most once a UTC day.
+
+**Why.** Dec 20 and 21 the 16:00 UTC cloud backup published first with 0 of 566 and 2 of 534 round
+trips priced (every card on an old fare, nothing emailed). The Mac came online later both days, saw
+a digest and skipped. GitHub fires the cron slots hours late (Dec 21: 17:54 and 21:04 UTC), so the
+cloud can win even with the Mac awake. Dec 18 and 19, made on the Mac, priced 75% and 90%.
+
+**Cost.** ~340 more seats.aero calls that day (scan ~237, flight details ~50, return legs ~45). The day is
+stamped before the scan, so a redo cut short by a closed lid isn't retried. Already-emailed trips are
+remembered in the digest, so a redo emails only new ones.
+
+**Revisit.** If the Mac is rarely open after 16:00 UTC, or the user's own searches run out of calls.
+
+---
+
 ## 2026-12-18 — Email margin 1.20× the bar, and 1.10× at the usual fare
 
 **Decision (user's call).** `worth_emailing` now needs `cpp` ≥ 1.20× the bar (`EMAIL_MARGIN`,

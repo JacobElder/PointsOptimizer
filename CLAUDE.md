@@ -71,7 +71,10 @@ say so, but look for a pattern (same route every day, borderline margins).
    RemoteTrigger tool (`list_runs`, `get_run_log`). It has no connectors on purpose — if you
    recreate it, clear them (create attaches all of the user's connectors by default).
 
-Every layer except a plain manual run skips if today's `deal_digest.json` exists. "Today" is the
+Every layer except a plain manual run skips if today's `deal_digest.json` exists (`tools/already_ran.py`).
+Exception (Dec 22): a cron run on the Mac redoes a digest marked `throttled` that the cloud made, at most once a UTC
+day (~340 more seats.aero calls; stamp in `~/actions-runner/_work/last_redo`), so a day can have two digest commits.
+The digest's `runner` field says where it was made. "Today" is the
 **UTC** date: anything started after 8 PM Eastern counts as the next day's run (a cron-job.org
 test at 9:53 PM ET on Oct 6 produced Oct 7's batch that night; the next day's layers then skipped).
 
@@ -142,7 +145,8 @@ removed Oct 12), deleting SERPAPI_KEY from the Streamlit Cloud secrets.
     Not time of day. Cron runs moved to the Mac runner Dec 18 (user's call). Check which runner made each
     day's digest (`gh run view ID --json jobs --jq '.jobs[].runnerName'`) and compare `google:` lines Mac vs
     cloud. If the Mac is often asleep all day, the cloud backup still throttles; residential proxy is the
-    parked next option.
+    parked next option. Dec 20–21: cloud 0% both days while the Mac was shut; the redo above is the answer —
+    check that it fires (log: "making it again on the Mac") and what it emails.
   - Transfer-bonus PRs from the Monday routine need the user (or Claude, when asked) to merge them; until one
     merges the run warns "checked N days ago". #7 merged and #6 closed Dec 5 (Chase → Virgin Atlantic 40% to Dec 30).
   - Held miles publishes 1–3 a day; KEF JetBlue economy stays held back by the route round-trip rule (correct).

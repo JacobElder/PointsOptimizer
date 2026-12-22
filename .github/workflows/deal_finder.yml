@@ -11,7 +11,8 @@ name: Deal Finder
 # Starting it: GitHub's scheduler has been dropping scheduled runs since late Aug 2026
 # (github.com/orgs/community/discussions/207346; this repo got none on Sep 28-29), so
 # there are three layers, and every layer after the first exits at once if today's
-# digest already exists:
+# digest already exists (except that the Mac redoes one Google throttled in the cloud, once
+# a day; see tools/already_ran.py):
 #   1. the two cron slots below;
 #   2. cron-job.org calling workflow_dispatch with backup=true (10:00 America/New_York;
 #      inactive -- it has never fired on schedule, see CLAUDE.md);
@@ -95,17 +96,12 @@ jobs:
       # 1,000 seats.aero calls a day shared with your own searches, and re-email
       # nothing new. Checkout happens when the job starts, so a run queued behind
       # another (same concurrency group) sees the digest it just pushed.
+      # Exception: the Mac redoes a digest Google throttled in the cloud, once a day.
       # A plain manual run always goes ahead.
       - name: Already ran today?
         id: guard
         if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.backup
-        run: |
-          today=$(date -u +%Y-%m-%d)
-          made=$(python3 -c "import json; print(json.load(open('deal_digest.json')).get('generated_at', '')[:10])" 2>/dev/null || true)
-          if [ "$made" = "$today" ]; then
-            echo "Today's digest already exists ($made); nothing to do."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
+        run: REDO_STAMP="$RUNNER_WORKSPACE/../last_redo" python3 tools/already_ran.py
       - uses: actions/setup-python@v6
         if: steps.guard.outputs.skip != 'true' && runner.environment != 'self-hosted'
         with:
