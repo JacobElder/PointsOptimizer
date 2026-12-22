@@ -13,7 +13,8 @@ name: Deal Finder
 # there are three layers, and every layer after the first exits at once if today's
 # digest already exists (except that the Mac redoes one Google throttled in the cloud, once
 # a day; see tools/already_ran.py):
-#   1. the two cron slots below;
+#   1. the two cron slots below, and tools/start_on_mac.py on the Mac (launchd), which
+#      starts the run (runner=mac) once a day when the lid is first open after 09:00 UTC;
 #   2. cron-job.org calling workflow_dispatch with backup=true (10:00 America/New_York;
 #      inactive -- it has never fired on schedule, see CLAUDE.md);
 #   3. a Claude routine (16:00 UTC) that pushes a line to .github/run-request, which

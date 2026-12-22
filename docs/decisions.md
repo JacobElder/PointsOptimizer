@@ -20,6 +20,9 @@ cloud can win even with the Mac awake. Dec 18 and 19, made on the Mac, priced 75
 stamped before the scan, so a redo cut short by a closed lid isn't retried. Already-emailed trips are
 remembered in the digest, so a redo emails only new ones.
 
+**Also (user's call).** The Mac starts the day's run itself (`tools/start_on_mac.py`) when the lid is first
+open after 09:00 UTC, instead of waiting for GitHub's late cron. Not a fixed clock time: it's a laptop.
+
 **Revisit.** If the Mac is rarely open after 16:00 UTC, or the user's own searches run out of calls.
 
 ---

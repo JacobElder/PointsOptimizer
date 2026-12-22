@@ -63,6 +63,10 @@ say so, but look for a pattern (same route every day, borderline margins).
    restart: `cd ~/actions-runner && ./svc.sh stop && ./svc.sh start`. Repo variable `MAC_RUNNER=off`
    sends cron runs back to the cloud. Outside PRs need the user's approval to run any workflow
    (`all_external_contributors`, set Dec 18) — keep it: the repo is public and the runner is the user's Mac.
+   Also on the Mac (Dec 22): launchd job `com.jacobelder.pointsoptimizer.start` runs `tools/start_on_mac.py`
+   every 10 min and dispatches the run (`backup=true runner=mac`) the first time the lid is open after 09:00 UTC,
+   once a UTC day. Log `~/Library/Logs/pointsoptimizer-start.log`; stop it with
+   `launchctl bootout gui/$(id -u)/com.jacobelder.pointsoptimizer.start`.
 2. cron-job.org (user's account) → `workflow_dispatch` with `backup=true`, daily 10:00 America/New_York,
    fine-grained token. **Inactive: it has never fired on schedule** (only the hand-clicked Oct 6 test);
    treat this layer as missing until the user fixes or deletes it (TODO.md).
