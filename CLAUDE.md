@@ -56,17 +56,15 @@ say so, but look for a pattern (same route every day, borderline margins).
 
 ## How the run is started (GitHub's scheduler drops runs since late Aug 2026)
 
-1. Cron slots 08:17 and 12:17 UTC (`.github/workflows/deal_finder.yml`) — usually fire hours
-   late, sometimes not at all. **Since Dec 18 they run on the user's MacBook** (self-hosted runner
-   `pointsoptimizer-mac`, `~/actions-runner`, launchd service; Google throttled the cloud runner 10 of
-   12 days). Asleep → the job waits queued until it wakes. Status: `gh api repos/JacobElder/PointsOptimizer/actions/runners`;
-   restart: `cd ~/actions-runner && ./svc.sh stop && ./svc.sh start`. Repo variable `MAC_RUNNER=off`
-   sends cron runs back to the cloud. Outside PRs need the user's approval to run any workflow
+1. The user's MacBook starts it: launchd job `com.jacobelder.pointsoptimizer.start` runs `tools/start_on_mac.py`
+   every 10 min and dispatches the run (`backup=true runner=mac`) once a UTC day, the first time after 09:00 UTC
+   that the Mac is plugged in or its lid is open. Log `~/Library/Logs/pointsoptimizer-start.log`; stop it with
+   `launchctl bootout gui/$(id -u)/com.jacobelder.pointsoptimizer.start`. The run uses the self-hosted runner
+   `pointsoptimizer-mac` (`~/actions-runner`, launchd service), because Google throttles the cloud runner. Status:
+   `gh api repos/JacobElder/PointsOptimizer/actions/runners`; restart: `cd ~/actions-runner && ./svc.sh stop && ./svc.sh start`.
+   Repo variable `MAC_RUNNER=off` sends these runs to the cloud. **Never route cron to the Mac**: shut and on
+   battery it accepts jobs it can't finish (Dec 20 and 22). Outside PRs need the user's approval to run any workflow
    (`all_external_contributors`, set Dec 18) — keep it: the repo is public and the runner is the user's Mac.
-   Also on the Mac (Dec 22): launchd job `com.jacobelder.pointsoptimizer.start` runs `tools/start_on_mac.py`
-   every 10 min and dispatches the run (`backup=true runner=mac`) the first time the lid is open after 09:00 UTC,
-   once a UTC day. Log `~/Library/Logs/pointsoptimizer-start.log`; stop it with
-   `launchctl bootout gui/$(id -u)/com.jacobelder.pointsoptimizer.start`.
 2. cron-job.org (user's account) → `workflow_dispatch` with `backup=true`, daily 10:00 America/New_York,
    fine-grained token. **Inactive: it has never fired on schedule** (only the hand-clicked Oct 6 test);
    treat this layer as missing until the user fixes or deletes it (TODO.md).
@@ -74,9 +72,10 @@ say so, but look for a pattern (same route every day, borderline margins).
    `.github/run-request`, which starts the workflow via a push trigger. Inspect with the
    RemoteTrigger tool (`list_runs`, `get_run_log`). It has no connectors on purpose — if you
    recreate it, clear them (create attaches all of the user's connectors by default).
+4. Cron slot 16:47 UTC, in the cloud, in case the routine didn't push. Often hours late, sometimes never.
 
 Every layer except a plain manual run skips if today's `deal_digest.json` exists (`tools/already_ran.py`).
-Exception (Dec 22): a cron run on the Mac redoes a digest marked `throttled` that the cloud made, at most once a UTC
+Exception (Dec 22): a run the Mac starts redoes a digest marked `throttled` that the cloud made, at most once a UTC
 day (~340 more seats.aero calls; stamp in `~/actions-runner/_work/last_redo`), so a day can have two digest commits.
 The digest's `runner` field says where it was made. "Today" is the
 **UTC** date: anything started after 8 PM Eastern counts as the next day's run (a cron-job.org
@@ -146,16 +145,16 @@ removed Oct 12), deleting SERPAPI_KEY from the Streamlit Cloud secrets.
   problem(s)"; it changes no files. Debug with RemoteTrigger `list_runs` / `get_run_log`.
 - **Watch (weekly):**
   - Google throttling: 7 of 12 days Nov 26–Dec 4, then 10 of 12 Dec 6–17 (Dec 17: 0% of round trips).
-    Not time of day. Cron runs moved to the Mac runner Dec 18 (user's call). Check which runner made each
+    Not time of day. Daily runs moved to the Mac runner Dec 18 (user's call). Check which runner made each
     day's digest (`gh run view ID --json jobs --jq '.jobs[].runnerName'`) and compare `google:` lines Mac vs
-    cloud. If the Mac is often asleep all day, the cloud backup still throttles; residential proxy is the
+    cloud. If the Mac is often shut and unplugged all day, the cloud backup still throttles; residential proxy is the
     parked next option. Dec 20–21: cloud 0% both days while the Mac was shut; the redo above is the answer —
     check that it fires (log: "making it again on the Mac") and what it emails.
   - Transfer-bonus PRs from the Monday routine need the user (or Claude, when asked) to merge them; until one
     merges the run warns "checked N days ago". #7 merged and #6 closed Dec 5 (Chase → Virgin Atlantic 40% to Dec 30).
   - Held miles publishes 1–3 a day; KEF JetBlue economy stays held back by the route round-trip rule (correct).
 - **cron-job.org layer has never fired** on schedule (since Oct 6) — treat it as missing; the
-  GitHub schedule and the Claude routine produce the digest.
+  Mac starter and the Claude routine produce the digest.
 - **One-off local searches** (e.g. the Oct 7 SE Asia search via `award_scanner.scan` +
   `price_promising`) write live quotes into `cash_quotes.json`; `git checkout -- cash_quotes.json`
   before `git pull` or the pull aborts.

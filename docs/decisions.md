@@ -6,6 +6,23 @@ revisit it. Code comments point here; change the entry when you change the decis
 
 ---
 
+## 2026-12-23 — Only the Mac sends runs to the Mac; GitHub's cron uses the cloud
+
+**Decision.** The 08:17 and 12:17 UTC cron slots on the Mac runner are gone. `tools/start_on_mac.py` starts the
+Mac's run when it is plugged in or its lid is open. One cron slot (16:47 UTC) stays, in the cloud, as a last backup.
+
+**Why.** GitHub can't tell whether the Mac can finish a job. Dec 22, shut and on battery, it woke for ~6 s at a time:
+it took the 15:52 UTC job and died in "Find deals", and GitHub gave up on the 19:20 job after 46 min ("not acquired").
+Dec 20 died the same way. Dec 23, shut but plugged in, the same scan finished in 21 min with 353 of 401 round trips
+priced, so power matters more than the lid.
+
+**Cost.** One start a day: if that run dies because the Mac is shut or unplugged partway, the cloud covers the day
+and the Mac doesn't redo it.
+
+**Revisit.** If plugged-in runs with the lid shut start dying, or that one lost start happens often.
+
+---
+
 ## 2026-12-22 — The Mac redoes a digest Google throttled in the cloud
 
 **Decision (user's call).** A cron run on the Mac no longer skips when today's digest is marked

@@ -317,3 +317,6 @@ rationale and tallies live in `docs/decisions.md`; what to watch next is in `CLA
   Reads then hang forever: git fetch/pull and `.venv` Python stalled on Oct 11. Check with
   `find .venv -type f | head -500 | xargs ls -lO | grep -c dataless`. A venv outside `~/Documents`
   works around it; the real fix is the user's (keep the folder downloaded / move it out of iCloud).
+- **Dec 22–23: checked Dec 23 after the user got failure emails.** Dec 22: two Mac cron jobs failed (shut, on battery);
+  the cloud made the digest, throttled, 0 emailed. Dec 23: Mac, lid shut but plugged in, 353 of 401 round trips priced,
+  1 new email. Cron no longer uses the Mac (docs/decisions.md).

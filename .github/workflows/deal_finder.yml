@@ -13,26 +13,28 @@ name: Deal Finder
 # there are three layers, and every layer after the first exits at once if today's
 # digest already exists (except that the Mac redoes one Google throttled in the cloud, once
 # a day; see tools/already_ran.py):
-#   1. the two cron slots below, and tools/start_on_mac.py on the Mac (launchd), which
-#      starts the run (runner=mac) once a day when the lid is first open after 09:00 UTC;
+#   1. tools/start_on_mac.py on the Mac (launchd), which starts the run (runner=mac) once a
+#      day, the first time after 09:00 UTC that the Mac is plugged in or its lid is open;
 #   2. cron-job.org calling workflow_dispatch with backup=true (10:00 America/New_York;
 #      inactive -- it has never fired on schedule, see CLAUDE.md);
 #   3. a Claude routine (16:00 UTC) that pushes a line to .github/run-request, which
-#      needs no token because the routine can already push to this repo.
+#      needs no token because the routine can already push to this repo;
+#   4. the cron slot below, in the cloud, in case the routine didn't push.
 # A plain manual "Run workflow" (backup unticked) always runs.
 #
 # Where it runs (Dec 18 2026): Google empties most lookups from GitHub's cloud runners
 # (10 of 12 days Dec 6-17; 0 of 525 round trips on Dec 17), not from the user's Mac. So the
-# two cron slots run on the self-hosted runner "pointsoptimizer-mac" (~/actions-runner,
-# a launchd service). A sleeping Mac leaves the job queued until it wakes; the 16:00
-# routine run still uses the cloud runner, so a closed laptop costs that day's fare
-# quality, not the digest. Set the repo variable MAC_RUNNER=off to send everything to the
-# cloud again; a manual run can pick runner=mac.
+# runs the Mac starts, and manual ones with runner=mac, use the self-hosted runner
+# "pointsoptimizer-mac" (~/actions-runner, a launchd service). Everything else uses the
+# cloud, so a shut, unplugged laptop costs that day's fare quality, not the digest. Never
+# send cron to the Mac: asleep on battery it takes a job in a seconds-long wake and dies, or
+# GitHub gives up after ~45 min (Dec 20 and 22 2026). MAC_RUNNER=off (repo variable) sends
+# everything to the cloud.
 on:
   schedule:
-    # Off the top of the hour, where scheduler load peaks.
-    - cron: "17 8 * * *"
-    - cron: "17 12 * * *"
+    # After the 16:00 routine, so it scans only if nothing else has. Off the top of the
+    # hour, where scheduler load peaks.
+    - cron: "47 16 * * *"
   workflow_dispatch:
     inputs:
       resend:
@@ -63,7 +65,7 @@ on:
 # One group per runner, so a job queued on a sleeping Mac doesn't hold up the cloud backup.
 # tools/wait_for_scan.py keeps the two from scanning at the same time.
 concurrency:
-  group: deal-radar-${{ ((github.event_name == 'schedule' && vars.MAC_RUNNER != 'off') || inputs.runner == 'mac') && 'mac' || 'cloud' }}
+  group: deal-radar-${{ (inputs.runner == 'mac' && vars.MAC_RUNNER != 'off') && 'mac' || 'cloud' }}
   cancel-in-progress: false
 
 permissions:
@@ -74,7 +76,7 @@ jobs:
   find:
     # Pinned: ubuntu-latest moves to Ubuntu 26 from Oct 19, 2026 (actions/runner-images#14748).
     # Move deliberately, with a test run, not on GitHub's schedule.
-    runs-on: ${{ fromJSON(((github.event_name == 'schedule' && vars.MAC_RUNNER != 'off') || inputs.runner == 'mac') && '["self-hosted", "pointsoptimizer-mac"]' || '"ubuntu-24.04"') }}
+    runs-on: ${{ fromJSON((inputs.runner == 'mac' && vars.MAC_RUNNER != 'off') && '["self-hosted", "pointsoptimizer-mac"]' || '"ubuntu-24.04"') }}
     # Runs take 15-35 min; up to 35 more waiting for another runner's scan to finish.
     timeout-minutes: 80
     steps:
