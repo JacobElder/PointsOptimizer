@@ -1,7 +1,7 @@
 {
   "_help": "Active transfer bonuses. bonus_pct 20 means 1,000 card points -> 1,200 partner points. Partner must match cards_data.py exactly. Expired entries are ignored automatically. Check roame.travel/guides/points-transfer-bonuses or awardtravelfinder.com/transfer-bonuses; Bilt runs Rent Day bonuses on the 1st of each month. A partner not in that pool's list in cards_data.py can never match, so it is a data error, not a no-op.",
   "_checked_help": "Date the whole list was last checked against a source, even if nothing was added. An empty list checked recently is fine; the email only nags when this is over 21 days old.",
-  "checked": "2026-12-21",
+  "checked": "2026-12-28",
   "bonuses": [
     {
       "pool": "citi_ty",
@@ -66,7 +66,7 @@
       "bonus_pct": 40,
       "starts": "2026-11-16",
       "ends": "2026-12-30",
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "pool": "cap1_miles",
